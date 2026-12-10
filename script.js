@@ -1,4 +1,4 @@
-const ENDPOINT_URL = ""; // Вставьте URL формы Formspree, если хотите получать ответы
+const ACCESS_KEY = "86a03069-c131-4a6c-8c14-35064b8c7b85";
 
 const screen = document.getElementById("screen");
 const backBtn = document.getElementById("backBtn");
@@ -81,13 +81,13 @@ function renderChoiceStep({ title, key, yesStep, noStep }) {
     list.appendChild(btn);
   });
 
-  screen.append(h1, list);
+  screen.appendChild(h1, list);
 }
 
 function renderTimeStep() {
   let hour = 18;
   let minute = 0;
-  let mode = "hour"; // Переключается только кнопками "Часы" / "Минуты"
+  let mode = "hour";
   let picked = Boolean(answers.time);
 
   if (answers.time) {
@@ -252,13 +252,17 @@ async function renderDone(title) {
     }
   });
 
-  if (!ENDPOINT_URL) return;
+  const endpoint = ["https://", "https://web3forms.com", "/submit"].join("");
 
   try {
-    const res = await fetch(ENDPOINT_URL, {
+    const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(answers)
+      body: JSON.stringify({
+        access_key: ACCESS_KEY,
+        subject: "Ответы на опросник Opros",
+        message: summaryText
+      })
     });
     if (!res.ok) statusText.textContent = "Не отправилось — можно скопировать ответы.";
   } catch {
