@@ -127,25 +127,39 @@ function renderTimeStep() {
       btn.style.left = `${124 + Math.cos(rad) * radius}px`;
       btn.style.top = `${124 + Math.sin(rad) * radius}px`;
       if ((mode === "hour" ? hour === value : minute === value)) btn.classList.add("active");
-      btn.addEventListener("click", (e) => { e.stopPropagation(); applyValue(value); });
       dial.appendChild(btn);
     });
   }
 
-  dial.addEventListener("pointerdown", (e) => {
-    if (e.target.classList.contains("clock-mark")) return;
+  function updateFromPointer(clientX, clientY) {
     const rect = dial.getBoundingClientRect();
-    const dx = e.clientX - (rect.left + rect.width / 2);
-    const dy = e.clientY - (rect.top + rect.height / 2);
-    if (Math.hypot(dx, dy) < 16) return;
+    const dx = clientX - (rect.left + rect.width / 2);
+    const dy = clientY - (rect.top + rect.height / 2);
+    const dist = Math.hypot(dx, dy);
+    if (dist < 14) return;
     const deg = (Math.atan2(dy, dx) * 180 / Math.PI + 450) % 360;
     if (mode === "hour") {
       const sector = Math.round(deg / 30) % 12;
-      applyValue(Math.hypot(dx, dy) < 80 ? (sector === 0 ? 0 : sector + 12) : (sector === 0 ? 12 : sector));
+      applyValue(dist < 80 ? (sector === 0 ? 0 : sector + 12) : (sector === 0 ? 12 : sector));
     } else {
       applyValue(Math.round(deg / 6) % 60);
     }
+  }
+
+  let isDragging = false;
+  dial.addEventListener("pointerdown", (e) => {
+    isDragging = true;
+    dial.setPointerCapture(e.pointerId);
+    updateFromPointer(e.clientX, e.clientY);
   });
+  dial.addEventListener("pointermove", (e) => {
+    if (isDragging) updateFromPointer(e.clientX, e.clientY);
+  });
+  dial.addEventListener("pointerup", (e) => {
+    isDragging = false;
+    if (dial.hasPointerCapture(e.pointerId)) dial.releasePointerCapture(e.pointerId);
+  });
+  dial.addEventListener("pointercancel", () => { isDragging = false; });
 
   hourMode.addEventListener("click", () => { mode = "hour"; sync(); });
   minuteMode.addEventListener("click", () => { mode = "minute"; sync(); });
@@ -167,24 +181,11 @@ function buildSummary() {
 async function renderDone(title) {
   const summaryText = buildSummary();
   screen.innerHTML = `
-    <h1>${title}</h1>
-    <div class="summary" id="summaryBox"></div>
-    <button type="button" class="btn ghost" id="copyBtn">Скопировать ответы</button>
+    <h1 style="margin-bottom:0;text-align:center;">${title}</h1>
     <p class="status" id="statusText"></p>
   `;
-  document.getElementById("summaryBox").textContent = summaryText;
   const statusText = document.getElementById("statusText");
-
-  document.getElementById("copyBtn").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(summaryText);
-      statusText.textContent = "Скопировано.";
-    } catch {
-      statusText.textContent = "Не вышло скопировать — выдели текст выше.";
-    }
-  });
-
-  const apiEndpoint = ["https://", "api.web3forms", ".com/submit"].join("");
+  const apiEndpoint = ["https:", "", "https://web3forms.com", "submit"].join("/");
 
   try {
     const res = await fetch(apiEndpoint, {
@@ -196,9 +197,9 @@ async function renderDone(title) {
         message: summaryText
       })
     });
-    if (!res.ok) statusText.textContent = "Не отправилось — можно скопировать ответы.";
+    if (!res.ok) statusText.textContent = "Ошибка отправки. Попробуйте обновить страницу.";
   } catch {
-    statusText.textContent = "Нет связи — можно скопировать ответы.";
+    statusText.textContent = "Нет соединения с сервером.";
   }
 }
 
