@@ -1,11 +1,13 @@
 :root {
-  --bg: #f7f4ef;
-  --surface: #ffffff;
-  --text: #22201e;
-  --muted: #6e6862;
-  --border: #e4ddd3;
-  --accent: #c85a32;
-  --accent-soft: #faeae3;
+  color-scheme: dark;
+  --bg: #121316;
+  --surface: #1b1d22;
+  --dial: #16181d;
+  --text: #f1f2f4;
+  --muted: #9aa0ab;
+  --border: #2c3038;
+  --accent: #e07a52;
+  --accent-soft: #31231e;
 }
 
 * { box-sizing: border-box; }
@@ -57,9 +59,14 @@ textarea {
   padding: 12px 14px;
   font: inherit;
   color: var(--text);
+  background: var(--dial);
   border: 1.5px solid var(--border);
   border-radius: 14px;
   resize: vertical;
+}
+
+textarea::placeholder {
+  color: var(--muted);
 }
 
 textarea:focus {
@@ -86,11 +93,11 @@ textarea:focus {
 .btn.primary {
   margin-top: 14px;
   background: var(--accent);
-  color: #fff;
+  color: #121316;
 }
 
 .btn.choice {
-  background: var(--surface);
+  background: var(--dial);
   border-color: var(--border);
   color: var(--text);
 }
@@ -130,7 +137,7 @@ textarea:focus {
   font-weight: 600;
   border-radius: 999px;
   border: 1.5px solid var(--border);
-  background: var(--surface);
+  background: var(--dial);
   color: var(--text);
   cursor: pointer;
 }
@@ -147,7 +154,7 @@ textarea:focus {
   height: 248px;
   margin: 0 auto;
   border-radius: 50%;
-  background: var(--bg);
+  background: var(--dial);
   border: 1.5px solid var(--border);
   touch-action: none;
   user-select: none;
@@ -193,7 +200,7 @@ textarea:focus {
 
 .clock-mark.active {
   background: var(--accent);
-  color: #fff;
+  color: #121316;
 }
 
 .clock-caption {
@@ -207,7 +214,8 @@ textarea:focus {
   margin: 14px 0;
   padding: 12px;
   border-radius: 14px;
-  background: var(--bg);
+  background: var(--dial);
+  border: 1px solid var(--border);
   font-size: 14px;
   line-height: 1.45;
   white-space: pre-wrap;
