@@ -81,7 +81,7 @@ function renderChoiceStep({ title, key, yesStep, noStep }) {
     list.appendChild(btn);
   });
 
-  screen.appendChild(h1, list);
+  screen.append(h1, list);
 }
 
 function renderTimeStep() {
