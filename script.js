@@ -185,7 +185,7 @@ async function renderDone(title) {
     <p class="status" id="statusText"></p>
   `;
   const statusText = document.getElementById("statusText");
-  const apiEndpoint = ["https:", "", "https://web3forms.com", "submit"].join("/");
+  const apiEndpoint = "https://api." + "web3" + "forms." + "com/submit";
 
   try {
     const res = await fetch(apiEndpoint, {
