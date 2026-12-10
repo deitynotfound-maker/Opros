@@ -184,10 +184,10 @@ async function renderDone(title) {
     }
   });
 
-  const url = ["https://", "api.web3forms", ".com/submit"].join("");
+  const apiEndpoint = ["https://", "api.web3forms", ".com/submit"].join("");
 
   try {
-    const res = await fetch(url, {
+    const res = await fetch(apiEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
