@@ -87,7 +87,7 @@ function renderChoiceStep({ title, key, yesStep, noStep }) {
 function renderTimeStep() {
   let hour = 18;
   let minute = 0;
-  let mode = "hour"; // "hour" (00–23) или "minute" (00–55)
+  let mode = "hour"; // Переключается только кнопками "Часы" / "Минуты"
   let picked = Boolean(answers.time);
 
   if (answers.time) {
@@ -125,11 +125,10 @@ function renderTimeStep() {
     drawDial();
   }
 
-  function applyValue(val, autoSwitch) {
+  function applyValue(val) {
     picked = true;
     if (mode === "hour") {
       hour = val;
-      if (autoSwitch) mode = "minute";
     } else {
       minute = val;
     }
@@ -171,14 +170,14 @@ function renderTimeStep() {
 
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        applyValue(value, true);
+        applyValue(value);
       });
 
       dial.appendChild(btn);
     });
   }
 
-  function pickFromPointer(clientX, clientY, autoSwitch) {
+  function pickFromPointer(clientX, clientY) {
     const rect = dial.getBoundingClientRect();
     const dx = clientX - (rect.left + rect.width / 2);
     const dy = clientY - (rect.top + rect.height / 2);
@@ -192,24 +191,16 @@ function renderTimeStep() {
       const val = inner
         ? (sector === 0 ? 0 : sector + 12)
         : (sector === 0 ? 12 : sector);
-      applyValue(val, autoSwitch);
+      applyValue(val);
     } else {
       const val = Math.round(deg / 6) % 60;
-      applyValue(val, false);
+      applyValue(val);
     }
   }
 
-  let dragging = false;
   dial.addEventListener("pointerdown", (e) => {
     if (e.target.classList.contains("clock-mark")) return;
-    dragging = true;
-    pickFromPointer(e.clientX, e.clientY, false);
-  });
-  dial.addEventListener("pointermove", (e) => {
-    if (dragging) pickFromPointer(e.clientX, e.clientY, false);
-  });
-  window.addEventListener("pointerup", () => {
-    dragging = false;
+    pickFromPointer(e.clientX, e.clientY);
   });
 
   hourMode.addEventListener("click", () => {
