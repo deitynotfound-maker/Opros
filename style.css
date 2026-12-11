@@ -156,3 +156,85 @@ textarea:focus { outline: none; border-color: var(--accent); }
 }
 
 .status { margin: 10px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+/* Анимация финального экрана и кнопка звонка */
+.done-animated {
+  text-align: center;
+  animation: fadeSlideUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.checkmark-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.checkmark {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  stroke-width: 3;
+  stroke: #4ade80;
+  stroke-miterlimit: 10;
+}
+
+.checkmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: strokeAnim 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark-check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: strokeAnim 0.35s cubic-bezier(0.65, 0, 0.45, 1) 0.45s forwards;
+}
+
+@keyframes strokeAnim {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.done-title {
+  margin: 0 0 10px 0;
+  text-align: center;
+}
+
+.done-subtitle {
+  font-size: 14px;
+  opacity: 0.75;
+  margin: 0 0 18px 0;
+}
+
+.call-btn {
+  display: block;
+  width: 100%;
+  background-color: #22c55e;
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 600;
+  padding: 14px 20px;
+  border-radius: 12px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.call-btn:hover {
+  background-color: #16a34a;
+}
+
+.call-btn:active {
+  transform: scale(0.98);
+}
