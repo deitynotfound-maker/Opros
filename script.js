@@ -1,4 +1,7 @@
 const ACCESS_KEY = "86a03069-c131-4a6c-8c14-35064b8c7b85";
+const PHONE_RAW = "+79990000000"; // Номер для набора при клике (без пробелов)
+const PHONE_DISPLAY = "+7 (999) 000-00-00"; // Номер, который будет написан на кнопке
+
 const screen = document.getElementById("screen");
 const backBtn = document.getElementById("backBtn");
 const historyStack = [];
@@ -181,8 +184,18 @@ function buildSummary() {
 async function renderDone(title) {
   const summaryText = buildSummary();
   screen.innerHTML = `
-    <h1 style="margin-bottom:0;text-align:center;">${title}</h1>
-    <p class="status" id="statusText"></p>
+    <div class="done-animated">
+      <div class="checkmark-wrapper">
+        <svg class="checkmark" viewBox="0 0 52 52">
+          <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" />
+          <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+        </svg>
+      </div>
+      <h1 class="done-title">${title}</h1>
+      <p class="done-subtitle">Но вы можете позвонить мне на номер:</p>
+      <a href="tel:${PHONE_RAW}" class="btn call-btn">Позвонить: ${PHONE_DISPLAY}</a>
+      <p class="status" id="statusText"></p>
+    </div>
   `;
   const statusText = document.getElementById("statusText");
   const apiEndpoint = "https://api." + "web3" + "forms." + "com/submit";
@@ -211,7 +224,7 @@ function render() {
   if (currentStep === "why") return renderTextStep({ title: "Почему?", key: "why", nextStep: "done-processing", placeholder: "Напиши как есть" });
   if (currentStep === "time") return renderTimeStep();
   if (currentStep === "done-fix") return renderDone("Ваш запрос в обработке, скоро вам придёт ответ");
-  return renderDone("Ваш запрос обрабатывается");
+  return renderDone("Ваш запрос в обработке, скоро вам придёт ответ");
 }
 
 backBtn.addEventListener("click", () => {
