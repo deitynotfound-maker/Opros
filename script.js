@@ -1,6 +1,6 @@
 const ACCESS_KEY = "86a03069-c131-4a6c-8c14-35064b8c7b85";
 const PHONE_RAW = "+79037335932"; // Номер для набора при клике (без пробелов)
-const PHONE_DISPLAY = "+7 (999) 000-00-00"; // Номер, который будет написан на кнопке
+const PHONE_DISPLAY = "+7 (903) 733-59-32"; // Номер, который будет написан на кнопке
 
 const screen = document.getElementById("screen");
 const backBtn = document.getElementById("backBtn");
